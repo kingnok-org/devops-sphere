@@ -7,6 +7,9 @@ import (
 	"gorm.io/gorm"
 
 	"devops-sphere/backend/internal/bootstrap"
+	"devops-sphere/backend/internal/repository"
+	"devops-sphere/backend/pkg/crypto"
+	"devops-sphere/backend/pkg/jwt"
 )
 
 // Extension 扩展能力集合，零值表示不启用任何扩展
@@ -21,6 +24,24 @@ type Extension struct {
 	RoleGrants map[string][]string
 	// RegisterRoutes 注册扩展路由（含 WebSocket）
 	RegisterRoutes func(api, authorized *gin.RouterGroup, perm func(codes ...string) gin.HandlerFunc)
+}
+
+// Factory 根据核心依赖构建扩展
+type Factory func(repo *repository.Repository, cipher *crypto.Cipher, jwtMgr *jwt.Manager) Extension
+
+var factory Factory
+
+// Register 注册扩展构建函数，由扩展模块在初始化时调用
+func Register(f Factory) {
+	factory = f
+}
+
+// Build 构建扩展，未注册扩展时返回空实现
+func Build(repo *repository.Repository, cipher *crypto.Cipher, jwtMgr *jwt.Manager) Extension {
+	if factory == nil {
+		return Noop()
+	}
+	return factory(repo, cipher, jwtMgr)
 }
 
 // Migrate 同步扩展数据表

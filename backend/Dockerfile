@@ -9,7 +9,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-# 可选扩展构建：--build-arg BUILD_TAGS=ext，需包含 ext/ 目录；不传该参数时不启用扩展
+# 可选扩展构建：通过 --build-arg BUILD_TAGS 传入构建标签；不传该参数时不启用扩展
 ARG BUILD_TAGS=""
 RUN if [ -n "$BUILD_TAGS" ]; then \
       go build -ldflags="-s -w" -tags "$BUILD_TAGS" -o /out/devops-server ./cmd/server; \

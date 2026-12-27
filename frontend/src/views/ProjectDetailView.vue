@@ -218,13 +218,13 @@ const memberRoleText = (role: string) =>
 
 // 环境扩展组件：核心仅保留通用环境数据，扩展 UI 由扩展目录注入
 const environmentExtensions = import.meta.glob<{ default: Component }>(
-  '../ext/components/EnvironmentCluster*.vue',
+  '../*/components/EnvironmentCluster*.vue',
   { eager: true }
 )
-const EnvironmentClusterColumn =
-  environmentExtensions['../ext/components/EnvironmentClusterColumn.vue']?.default
-const EnvironmentClusterField =
-  environmentExtensions['../ext/components/EnvironmentClusterField.vue']?.default
+const findEnvironmentExtension = (name: string): Component | undefined =>
+  Object.entries(environmentExtensions).find(([path]) => path.endsWith(`/components/${name}.vue`))?.[1]?.default
+const EnvironmentClusterColumn = findEnvironmentExtension('EnvironmentClusterColumn')
+const EnvironmentClusterField = findEnvironmentExtension('EnvironmentClusterField')
 
 async function load() {
   loading.value = true

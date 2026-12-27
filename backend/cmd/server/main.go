@@ -15,6 +15,7 @@ import (
 
 	"devops-sphere/backend/internal/bootstrap"
 	"devops-sphere/backend/internal/config"
+	"devops-sphere/backend/internal/extension"
 	"devops-sphere/backend/internal/repository"
 	"devops-sphere/backend/internal/router"
 	"devops-sphere/backend/internal/service"
@@ -51,7 +52,7 @@ func main() {
 	hub := ws.NewHub()
 
 	// 扩展装配：未启用扩展时为零值
-	ext := buildExtension(repo, cipher, jwtMgr)
+	ext := extension.Build(repo, cipher, jwtMgr)
 
 	// 表结构同步：核心模型 + 扩展模型
 	if err := repository.AutoMigrate(db); err != nil {

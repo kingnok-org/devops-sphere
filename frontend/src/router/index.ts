@@ -1,13 +1,13 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 
-// 可选扩展路由：所在目录被 .gitignore 忽略，
+// 可选扩展路由：扩展目录被 .gitignore 忽略，
 // 目录不存在时 glob 返回空对象，仍可照常构建运行。
 interface ExtensionRoutes {
   children?: RouteRecordRaw[]
   routes?: RouteRecordRaw[]
 }
-const extensionModules = import.meta.glob<ExtensionRoutes>('../ext/routes.ts', { eager: true })
+const extensionModules = import.meta.glob<ExtensionRoutes>('../*/routes.ts', { eager: true })
 const extension = Object.values(extensionModules)[0]
 
 // 主布局内的基础路由：meta.permission 对应后端权限编码，用于菜单与访问控制

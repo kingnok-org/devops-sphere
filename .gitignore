@@ -9,15 +9,18 @@ workspace/
 *.log
 
 # 编辑器 / 系统
+.screenshots/
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
+AGENTS.md
 
 # 本地环境变量
 .env
 .env.local
 
-# 本地扩展模块（不纳入公开仓库）
-/backend/ext/
-/frontend/src/ext/
+# 本地私有模块（不纳入公开仓库）
+/backend/enterprise/
+/backend/cmd/server/extension_local.go
+/frontend/src/enterprise/
