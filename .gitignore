@@ -1,0 +1,23 @@
+# 依赖与构建产物
+node_modules/
+frontend/dist/
+backend/devops-server
+backend/devops.db
+backend/devops.db-*
+backend/workspace/
+workspace/
+*.log
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地环境变量
+.env
+.env.local
+
+# 本地扩展模块（不纳入公开仓库）
+/backend/ext/
+/frontend/src/ext/

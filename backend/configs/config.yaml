@@ -1,0 +1,39 @@
+# DevOps 平台后端配置
+# 所有配置均支持环境变量覆盖，命名规则：DEVOPS_ + 配置路径大写并用下划线连接
+# 例：DEVOPS_SERVER_ADDR=0.0.0.0:9090、DEVOPS_DATABASE_DRIVER=sqlite
+
+server:
+  addr: ":8080"
+  mode: "debug" # debug / release
+  # 允许跨域的前端地址，多个用逗号分隔
+  cors_origins: "http://localhost:5173,http://127.0.0.1:5173"
+
+database:
+  # postgres（生产默认） / sqlite（本地零依赖演示）
+  driver: "postgres"
+  dsn: "host=localhost user=postgres password=postgres dbname=devops port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+  # sqlite 模式下的 dsn: "./devops.db"
+
+redis:
+  # 关闭时任务队列退化为进程内队列，便于本地无 Redis 启动
+  enabled: false
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+
+jwt:
+  secret: "devops-sphere-secret-change-me"
+  access_ttl: "2h"
+  refresh_ttl: "168h"
+  issuer: "devops-sphere"
+
+security:
+  # 配置中心密钥加密使用的 AES-256 密钥（生产环境务必通过环境变量注入）
+  aes_key: "devops-sphere-aes-key-32bytes!!"
+
+workspace:
+  # 流水线任务执行的工作目录
+  root: "./workspace"
+
+log:
+  level: "info" # debug / info / warn / error

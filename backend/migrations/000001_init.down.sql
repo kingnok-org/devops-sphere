@@ -1,0 +1,20 @@
+-- 回滚：删除全部业务表
+DROP TABLE IF EXISTS project_images;
+DROP TABLE IF EXISTS alert_records;
+DROP TABLE IF EXISTS alert_rules;
+DROP TABLE IF EXISTS config_items;
+DROP TABLE IF EXISTS artifacts;
+DROP TABLE IF EXISTS deployments;
+DROP TABLE IF EXISTS build_logs;
+DROP TABLE IF EXISTS pipeline_runs;
+DROP TABLE IF EXISTS pipeline_tasks;
+DROP TABLE IF EXISTS pipeline_stages;
+DROP TABLE IF EXISTS pipelines;
+DROP TABLE IF EXISTS environments;
+DROP TABLE IF EXISTS project_members;
+DROP TABLE IF EXISTS projects;
+DROP TABLE IF EXISTS role_permissions;
+DROP TABLE IF EXISTS user_roles;
+DROP TABLE IF EXISTS permissions;
+DROP TABLE IF EXISTS roles;
+DROP TABLE IF EXISTS users;
